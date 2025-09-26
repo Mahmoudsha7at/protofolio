@@ -1,0 +1,1183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mahmoud Ahmed Shahat - AI Engineer Portfolio</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'SF Pro Display', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.7;
+            color: #1a202c;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 30px;
+        }
+
+        .portfolio-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+            overflow: hidden;
+            animation: slideUp 1.2s ease-out;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        @keyframes slideUp {
+            from { transform: translateY(50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .header {
+            background: linear-gradient(135deg, #0d1117 0%, #1a1a2e 50%, #16213e 100%);
+            color: white;
+            padding: 80px 60px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 400px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 80% 20%, rgba(255, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(circle at 40% 80%, rgba(120, 219, 255, 0.3) 0%, transparent 50%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.8; }
+        }
+
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+
+        .ai-badge {
+            display: inline-block;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            padding: 8px 20px;
+            border-radius: 25px;
+            font-size: 0.9em;
+            font-weight: 600;
+            margin-bottom: 20px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { box-shadow: 0 0 20px rgba(255, 107, 107, 0.5); }
+            to { box-shadow: 0 0 30px rgba(78, 205, 196, 0.8); }
+        }
+
+        .name {
+            font-size: 4em;
+            font-weight: 800;
+            margin-bottom: 15px;
+            text-shadow: 2px 2px 8px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, #ffffff, #e2e8f0);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .title {
+            font-size: 1.6em;
+            margin-bottom: 30px;
+            opacity: 0.95;
+            font-weight: 300;
+        }
+
+        .subtitle {
+            font-size: 1.1em;
+            opacity: 0.8;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            line-height: 1.6;
+        }
+
+        .contact-links {
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            flex-wrap: wrap;
+        }
+
+        .contact-links a {
+            color: white;
+            text-decoration: none;
+            padding: 12px 25px;
+            border: 2px solid rgba(255,255,255,0.3);
+            border-radius: 30px;
+            transition: all 0.4s ease;
+            backdrop-filter: blur(10px);
+            font-weight: 500;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-links a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: left 0.6s;
+        }
+
+        .contact-links a:hover {
+            background: rgba(255,255,255,0.15);
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .contact-links a:hover::before {
+            left: 100%;
+        }
+
+        .content {
+            padding: 60px;
+        }
+
+        .section {
+            margin-bottom: 80px;
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-title {
+            font-size: 2.8em;
+            font-weight: 700;
+            color: #1a1a2e;
+            margin-bottom: 40px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            position: relative;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 6px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            border-radius: 3px;
+            animation: expand 1s ease-out;
+        }
+
+        @keyframes expand {
+            from { height: 0; }
+            to { height: 40px; }
+        }
+
+        .section-title::after {
+            content: '';
+            flex: 1;
+            height: 2px;
+            background: linear-gradient(90deg, #667eea, transparent);
+            margin-left: 20px;
+        }
+
+        .about-me {
+            background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%);
+            padding: 50px;
+            border-radius: 20px;
+            border-left: 8px solid #667eea;
+            font-size: 1.2em;
+            line-height: 1.8;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-me::before {
+            content: '🤖';
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 3em;
+            opacity: 0.1;
+        }
+
+        .highlight-text {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+
+        .skills-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .skills-section {
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+            border-top: 4px solid #667eea;
+        }
+
+        .skills-section:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 25px 50px rgba(0,0,0,0.15);
+        }
+
+        .skills-section h3 {
+            color: #1a1a2e;
+            margin-bottom: 30px;
+            font-size: 1.5em;
+            font-weight: 600;
+        }
+
+        .skill-item {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .skill-name {
+            font-weight: 500;
+            color: #2d3748;
+            font-size: 1.1em;
+        }
+
+        .skill-bar {
+            width: 55%;
+            height: 10px;
+            background: #e2e8f0;
+            border-radius: 5px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .skill-progress {
+            height: 100%;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            border-radius: 5px;
+            animation: fillBar 2.5s ease-out;
+            position: relative;
+        }
+
+        .skill-progress::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        @keyframes fillBar {
+            from { width: 0; }
+            to { width: var(--progress); }
+        }
+
+        .ai-focus-areas {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .ai-area {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 35px;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-area::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 70%);
+            animation: rotate 10s linear infinite;
+        }
+
+        @keyframes rotate {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .ai-area:hover {
+            transform: scale(1.05) rotateY(5deg);
+        }
+
+        .ai-icon {
+            font-size: 3em;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .project-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 40px;
+            margin-top: 40px;
+        }
+
+        .project-card {
+            background: white;
+            border-radius: 25px;
+            padding: 40px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            transition: all 0.5s ease;
+            border-top: 6px solid #667eea;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .project-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+        }
+
+        .project-card:hover {
+            transform: translateY(-15px) scale(1.02);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.2);
+        }
+
+        .project-title {
+            color: #1a1a2e;
+            font-size: 1.5em;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .project-description {
+            font-size: 1.1em;
+            line-height: 1.6;
+            margin-bottom: 25px;
+            color: #4a5568;
+        }
+
+        .project-tech {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            display: inline-block;
+            margin: 5px 8px 0 0;
+            font-weight: 500;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+
+        .education-timeline {
+            position: relative;
+            padding-left: 50px;
+            margin: 40px 0;
+        }
+
+        .education-timeline::before {
+            content: '';
+            position: absolute;
+            left: 25px;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(to bottom, #667eea, #764ba2);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 50px;
+            background: white;
+            padding: 35px;
+            border-radius: 20px;
+            margin-left: 30px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .timeline-item:hover {
+            transform: translateX(10px);
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -45px;
+            top: 40px;
+            width: 16px;
+            height: 16px;
+            background: #667eea;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: 0 0 0 4px #667eea;
+        }
+
+        .achievements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            margin: 40px 0;
+        }
+
+        .achievement-item {
+            background: linear-gradient(135deg, #1a1a2e 0%, #667eea 100%);
+            color: white;
+            padding: 40px;
+            border-radius: 20px;
+            text-align: center;
+            transition: transform 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .achievement-item::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.1), transparent);
+            animation: spin 4s linear infinite;
+        }
+
+        @keyframes spin {
+            from { transform: rotate(0deg); }
+            to { transform: rotate(360deg); }
+        }
+
+        .achievement-item:hover {
+            transform: scale(1.08) rotateZ(2deg);
+        }
+
+        .achievement-number {
+            font-size: 3.5em;
+            font-weight: 800;
+            display: block;
+            margin-bottom: 15px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .achievement-text {
+            font-size: 1.1em;
+            font-weight: 500;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-section {
+            background: linear-gradient(135deg, #1a1a2e 0%, #667eea 100%);
+            color: white;
+            padding: 80px 60px;
+            border-radius: 25px;
+            text-align: center;
+            margin-top: 60px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .contact-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 70% 70%, rgba(255, 255, 255, 0.05) 0%, transparent 50%);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-top: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .contact-item {
+            background: rgba(255,255,255,0.15);
+            padding: 30px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.2);
+            transition: transform 0.3s ease;
+        }
+
+        .contact-item:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        .ai-journey {
+            background: linear-gradient(135deg, #f7fafc 0%, #edf2f7 100%);
+            padding: 50px;
+            border-radius: 25px;
+            margin: 40px 0;
+            border: 2px solid #e2e8f0;
+        }
+
+        .journey-steps {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .journey-step {
+            text-align: center;
+            padding: 25px;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+        }
+
+        .journey-step:hover {
+            transform: translateY(-8px);
+        }
+
+        .step-number {
+            display: inline-block;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border-radius: 50%;
+            line-height: 50px;
+            font-weight: bold;
+            font-size: 1.2em;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .name {
+                font-size: 2.5em;
+            }
+            
+            .content {
+                padding: 30px;
+            }
+            
+            .skills-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .contact-links {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .header {
+                padding: 60px 30px;
+            }
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            z-index: 1000;
+            transition: width 0.3s ease;
+            box-shadow: 0 2px 10px rgba(102, 126, 234, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+    
+    <div class="container">
+        <div class="portfolio-card">
+            <header class="header">
+                <div class="header-content">
+                    <div class="ai-badge">💻 Computer Science Student</div>
+                    <h1 class="name">MAHMOUD AHMED SHAHAT</h1>
+                    <p class="title">Computer Science Student | Programming Enthusiast</p>
+                    <p class="subtitle">Second-year CS student passionate about learning programming fundamentals and exploring the exciting world of technology</p>
+                    <div class="contact-links">
+                        <a href="mailto:shahatmahmoud579@gmail.com">📧 shahatmahmoud579@gmail.com</a>
+                        <a href="tel:+201273647177">📱 01273647177</a>
+                        <a href="https://www.linkedin.com/in/mahmoud-shahat-3b4953332/" target="_blank">💼 LinkedIn</a>
+                        <a href="https://github.com/Mahmoudsha7at" target="_blank">💻 GitHub</a>
+                    </div>
+                </div>
+            </header>
+
+            <main class="content">
+                <section class="section">
+                    <h2 class="section-title">🎯 About Me</h2>
+                    <div class="about-me">
+                        <p>I'm an enthusiastic <span class="highlight-text">Computer Science student</span> in my <span class="highlight-text">second year</span> at Al-Ahram Canadian University, passionate about exploring the world of programming and technology. With a solid <span class="highlight-text">3.6/4.0 GPA</span>, I'm building a strong foundation in computer science fundamentals.</p>
+                        <br>
+                        <p>My journey began with <span class="highlight-text">Harvard's CS50 course</span>, where I developed essential programming skills and problem-solving abilities. I'm currently learning <span class="highlight-text">Python, Java, and C++</span>, focusing on mastering the fundamentals of programming and computer science concepts.</p>
+                        <br>
+                        <p><strong>My Goal:</strong> To build a solid foundation in computer science and programming, while exploring different areas of technology to discover where my interests and talents align. I'm excited about learning and growing as a developer.</p>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">🚀 Learning Areas</h2>
+                    <div class="ai-focus-areas">
+                        <div class="ai-area">
+                            <span class="ai-icon">💻</span>
+                            <h3>Programming</h3>
+                            <p>Learning core programming concepts and building problem-solving skills through hands-on coding projects</p>
+                        </div>
+                        <div class="ai-area">
+                            <span class="ai-icon">🔧</span>
+                            <h3>Software Development</h3>
+                            <p>Understanding software design principles and best practices for building reliable applications</p>
+                        </div>
+                        <div class="ai-area">
+                            <span class="ai-icon">🧠</span>
+                            <h3>Problem Solving</h3>
+                            <p>Developing analytical thinking and algorithmic approaches to tackle complex programming challenges</p>
+                        </div>
+                        <div class="ai-area">
+                            <span class="ai-icon">📚</span>
+                            <h3>CS Fundamentals</h3>
+                            <p>Building strong foundation in computer science theory and mathematical concepts</p>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">🛠️ Programming Skills</h2>
+                    <div class="skills-container">
+                        <div class="skills-section">
+                            <h3>Programming Languages</h3>
+                            <div class="skill-item">
+                                <span class="skill-name">Python</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="--progress: 65%;"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Java</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="--progress: 60%;"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">C++</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="--progress: 55%;"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">SQL</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="--progress: 45%;"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="skills-section">
+                            <h3>Core Concepts</h3>
+                            <div class="skill-item">
+                                <span class="skill-name">Data Structures</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="--progress: 50%;"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Algorithms</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="--progress: 45%;"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Object-Oriented Programming</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="--progress: 55%;"></div>
+                                </div>
+                            </div>
+                            <div class="skill-item">
+                                <span class="skill-name">Problem Solving</span>
+                                <div class="skill-bar">
+                                    <div class="skill-progress" style="--progress: 60%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="skills-container">
+                        <div class="skills-section">
+                            <h3>Development Tools</h3>
+                            <ul style="list-style: none; line-height: 2;">
+                                <li>🔧 <strong>Git/GitHub</strong> - Version control basics</li>
+                                <li>🔧 <strong>IDEs & Editors</strong> - VS Code, IntelliJ, Dev-C++</li>
+                                <li>🔧 <strong>Debugging</strong> - Finding and fixing code errors</li>
+                                <li>🔧 <strong>Testing</strong> - Basic testing concepts</li>
+                            </ul>
+                        </div>
+
+                        <div class="skills-section">
+                            <h3>Learning Skills</h3>
+                            <ul style="list-style: none; line-height: 2;">
+                                <li>🎯 <strong>Self-Learning</strong> - Independent study and research</li>
+                                <li>🎯 <strong>Documentation Reading</strong> - Understanding technical docs</li>
+                                <li>🎯 <strong>Code Review</strong> - Learning from others' code</li>
+                                <li>🎯 <strong>Communication</strong> - Arabic (Native), English (Good)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">🔬 Learning Journey</h2>
+                    <div class="ai-journey">
+                        <h3 style="text-align: center; color: #1a1a2e; font-size: 1.5em; margin-bottom: 20px;">My Programming Learning Path</h3>
+                        <p style="text-align: center; color: #4a5568; font-size: 1.1em; margin-bottom: 30px;">Building a solid foundation in computer science step by step</p>
+                        
+                        <div class="journey-steps">
+                            <div class="journey-step">
+                                <div class="step-number">1</div>
+                                <h4 style="color: #1a1a2e; margin-bottom: 10px;">Programming Basics</h4>
+                                <p>Started with Harvard CS50 to learn fundamental programming concepts and problem-solving approaches</p>
+                            </div>
+                            <div class="journey-step">
+                                <div class="step-number">2</div>
+                                <h4 style="color: #1a1a2e; margin-bottom: 10px;">Language Learning</h4>
+                                <p>Currently mastering Python, Java, and C++ to understand different programming paradigms</p>
+                            </div>
+                            <div class="journey-step">
+                                <div class="step-number">3</div>
+                                <h4 style="color: #1a1a2e; margin-bottom: 10px;">Academic Growth</h4>
+                                <p>Studying CS fundamentals at university while maintaining good grades and practical experience</p>
+                            </div>
+                            <div class="journey-step">
+                                <div class="step-number">4</div>
+                                <h4 style="color: #1a1a2e; margin-bottom: 10px;">Future Goals</h4>
+                                <p>Planning to explore specialized areas and build real projects to apply my knowledge</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">💡 Learning Projects</h2>
+                    <div class="project-showcase">
+                        <div class="project-card">
+                            <h3 class="project-title">Simple Transportation Management System</h3>
+                            <p class="project-description"><strong>Challenge:</strong> Create a basic ride-sharing system to practice object-oriented programming concepts and system design.</p>
+                            <p class="project-description"><strong>Solution:</strong> Built a C++ application using classes and objects to manage drivers, passengers, and rides. Focused on understanding OOP principles like inheritance and encapsulation.</p>
+                            <p class="project-description"><strong>Learning:</strong> Gained experience in object-oriented design, problem decomposition, and working with multiple classes to solve a real-world problem.</p>
+                            <div>
+                                <span class="project-tech">C++</span>
+                                <span class="project-tech">OOP</span>
+                                <span class="project-tech">System Design</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <h3 class="project-title">Multi-Language Programming Practice</h3>
+                            <p class="project-description"><strong>Challenge:</strong> Solve the same programming problems using different languages to understand their unique features and syntax.</p>
+                            <p class="project-description"><strong>Solution:</strong> Implemented basic algorithms and data structures in Python, Java, and C++. Compared performance and syntax differences between languages.</p>
+                            <p class="project-description"><strong>Learning:</strong> Developed language-agnostic programming skills and learned to choose the right tool for each task based on language strengths.</p>
+                            <div>
+                                <span class="project-tech">Python</span>
+                                <span class="project-tech">Java</span>
+                                <span class="project-tech">C++</span>
+                                <span class="project-tech">Git</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <h3 class="project-title">Basic Data Processing Scripts</h3>
+                            <p class="project-description"><strong>Challenge:</strong> Learn to work with files and basic data manipulation using Python to understand data handling concepts.</p>
+                            <p class="project-description"><strong>Solution:</strong> Created Python scripts to read, process, and analyze simple datasets. Used basic file I/O operations and string manipulation techniques.</p>
+                            <p class="project-description"><strong>Learning:</strong> Understood file handling, basic data processing, and the importance of clean code organization and documentation.</p>
+                            <div>
+                                <span class="project-tech">Python</span>
+                                <span class="project-tech">File I/O</span>
+                                <span class="project-tech">Data Processing</span>
+                            </div>
+                        </div>
+
+                        <div class="project-card">
+                            <h3 class="project-title">Algorithm Implementation Practice</h3>
+                            <p class="project-description"><strong>Challenge:</strong> Implement common algorithms and data structures from scratch to understand how they work internally.</p>
+                            <p class="project-description"><strong>Solution:</strong> Built sorting algorithms, search algorithms, and basic data structures like linked lists and stacks using different programming languages.</p>
+                            <p class="project-description"><strong>Learning:</strong> Developed strong problem-solving skills and deep understanding of computational thinking and algorithm efficiency.</p>
+                            <div>
+                                <span class="project-tech">Algorithms</span>
+                                <span class="project-tech">Data Structures</span>
+                                <span class="project-tech">Problem Solving</span>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">🎓 Education & Learning</h2>
+                    <div class="education-timeline">
+                        <div class="timeline-item">
+                            <h3 style="color: #1a1a2e; font-size: 1.4em;">Bachelor of Computer Science and Information Technology</h3>
+                            <p style="font-size: 1.1em; color: #667eea; font-weight: 600;">Al-Ahram Canadian University | 2024 - 2028 (Expected)</p>
+                            <p style="margin: 15px 0;"><strong>Current GPA:</strong> <span style="color: #667eea; font-weight: 600;">3.6/4.0</span></p>
+                            <p style="margin: 10px 0;"><strong>Second Year Coursework:</strong></p>
+                            <ul style="margin-left: 20px; color: #4a5568;">
+                                <li>Data Structures and Algorithms</li>
+                                <li>Object-Oriented Programming</li>
+                                <li>Database Systems Fundamentals</li>
+                                <li>Mathematics for Computer Science</li>
+                                <li>Computer Architecture Basics</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <h3 style="color: #1a1a2e; font-size: 1.4em;">CS50: Introduction to Computer Science</h3>
+                            <p style="font-size: 1.1em; color: #667eea; font-weight: 600;">Harvard University | Completed</p>
+                            <p style="margin: 15px 0;"><strong>Key Learning Areas:</strong></p>
+                            <ul style="margin-left: 20px; color: #4a5568;">
+                                <li>Programming Fundamentals (C, Python, JavaScript, SQL)</li>
+                                <li>Algorithm Design and Problem Solving</li>
+                                <li>Memory Management and Pointers</li>
+                                <li>Web Development Basics</li>
+                                <li>Software Engineering Principles</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <h3 style="color: #1a1a2e; font-size: 1.4em;">Self-Directed Programming Learning</h3>
+                            <p style="font-size: 1.1em; color: #667eea; font-weight: 600;">Ongoing Self-Study | 2023 - Present</p>
+                            <p style="margin: 15px 0;"><strong>Current Focus:</strong></p>
+                            <ul style="margin-left: 20px; color: #4a5568;">
+                                <li>Advanced Programming in Python, Java, and C++</li>
+                                <li>Data Structures Implementation</li>
+                                <li>Algorithm Practice and Coding Challenges</li>
+                                <li>Git and Version Control</li>
+                                <li>Software Development Best Practices</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>;">Bachelor of Computer Science and Information Technology</h3>
+                            <p style="font-size: 1.1em; color: #667eea; font-weight: 600;">Al-Ahram Canadian University | 2024 - 2028 (Expected)</p>
+                            <p style="margin: 15px 0;"><strong>Current GPA:</strong> <span style="color: #667eea; font-weight: 600;">3.6/4.0</span></p>
+                            <p style="margin: 10px 0;"><strong>AI Specialization Focus:</strong></p>
+                            <ul style="margin-left: 20px; color: #4a5568;">
+                                <li>Artificial Intelligence and Machine Learning Fundamentals</li>
+                                <li>Advanced Data Structures and Algorithm Optimization</li>
+                                <li>Statistical Analysis and Predictive Modeling</li>
+                                <li>Intelligent Systems Design and Implementation</li>
+                                <li>AI Ethics and Responsible Technology Development</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <h3 style="color: #1a1a2e; font-size: 1.4em;">CS50: Introduction to Computer Science</h3>
+                            <p style="font-size: 1.1em; color: #667eea; font-weight: 600;">Harvard University | Completed with Distinction</p>
+                            <p style="margin: 15px 0;"><strong>AI-Relevant Coursework:</strong></p>
+                            <ul style="margin-left: 20px; color: #4a5568;">
+                                <li>Advanced Algorithm Design and Analysis for AI Applications</li>
+                                <li>Data Structure Optimization for Machine Learning</li>
+                                <li>Programming Paradigms Essential for AI Development</li>
+                                <li>Problem-solving Methodologies using Computational Thinking</li>
+                                <li>Foundation for AI Framework Development</li>
+                            </ul>
+                        </div>
+
+                        <div class="timeline-item">
+                            <h3 style="color: #1a1a2e; font-size: 1.4em;">Advanced AI & Data Science Self-Study</h3>
+                            <p style="font-size: 1.1em; color: #667eea; font-weight: 600;">Independent Learning | Ongoing</p>
+                            <p style="margin: 15px 0;"><strong>Current Focus Areas:</strong></p>
+                            <ul style="margin-left: 20px; color: #4a5568;">
+                                <li>Deep Learning and Neural Network Architectures</li>
+                                <li>Advanced Python for AI: TensorFlow, PyTorch, Scikit-learn</li>
+                                <li>Machine Learning Model Development and Deployment</li>
+                                <li>AI Research Methodology and Academic Paper Analysis</li>
+                                <li>Cutting-edge AI Technologies and Industry Trends</li>
+                            </ul>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">🏆 Achievements & Progress</h2>
+                    <div class="achievements-grid">
+                        <div class="achievement-item">
+                            <span class="achievement-number">3.6</span>
+                            <span class="achievement-text">GPA in CS Program</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-number">100%</span>
+                            <span class="achievement-text">Harvard CS50 Completion</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-number">4</span>
+                            <span class="achievement-text">Programming Projects Built</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-number">3</span>
+                            <span class="achievement-text">Programming Languages Learning</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-number">2</span>
+                            <span class="achievement-text">Years of Programming Study</span>
+                        </div>
+                        <div class="achievement-item">
+                            <span class="achievement-number">∞</span>
+                            <span class="achievement-text">Passion for Learning</span>
+                        </div>
+                    </div>
+                </section>
+
+                <section class="section">
+                    <h2 class="section-title">🔮 Goals & Future Plans</h2>
+                    <div class="ai-journey">
+                        <h3 style="text-align: center; color: #1a1a2e; font-size: 1.8em; margin-bottom: 20px;">Building My Programming Future</h3>
+                        <p style="text-align: center; color: #4a5568; font-size: 1.2em; margin-bottom: 40px; line-height: 1.8;">Focused on steady growth and building strong foundations in computer science</p>
+                        
+                        <div class="journey-steps">
+                            <div class="journey-step">
+                                <div class="step-number">🎯</div>
+                                <h4 style="color: #1a1a2e; margin-bottom: 15px;">Short-term Goals</h4>
+                                <p>Master data structures and algorithms, complete more challenging programming projects, and improve problem-solving skills</p>
+                            </div>
+                            <div class="journey-step">
+                                <div class="step-number">🚀</div>
+                                <h4 style="color: #1a1a2e; margin-bottom: 15px;">Academic Focus</h4>
+                                <p>Maintain strong GPA, excel in advanced CS courses, and start exploring specialization areas that interest me most</p>
+                            </div>
+                            <div class="journey-step">
+                                <div class="step-number">🌟</div>
+                                <h4 style="color: #1a1a2e; margin-bottom: 15px;">Skill Development</h4>
+                                <p>Build real-world applications, contribute to open source projects, and gain practical experience through internships</p>
+                            </div>
+                            <div class="journey-step">
+                                <div class="step-number">🌍</div>
+                                <h4 style="color: #1a1a2e; margin-bottom: 15px;">Career Vision</h4>
+                                <p>Discover my passion within CS, whether it's software development, systems, or emerging technologies, and pursue excellence in that area</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+
+            <footer class="contact-section">
+                <h2 style="font-size: 2.5em; margin-bottom: 20px;">🤝 Let's Connect and Learn Together</h2>
+                <p style="font-size: 1.3em; margin-bottom: 30px; opacity: 0.9;">Second-year CS student open to learning opportunities, study partnerships, and programming collaborations</p>
+                <p style="font-size: 1.1em; margin-bottom: 40px; opacity: 0.8;">Interested in internships, programming projects, and connecting with fellow students and mentors in the field</p>
+                
+                <div class="contact-grid">
+                    <div class="contact-item">
+                        <strong style="font-size: 1.2em;">📧 Email</strong><br><br>
+                        <span style="font-size: 1.1em;">shahatmahmoud579@gmail.com</span><br>
+                        <span style="opacity: 0.8;">For opportunities and collaborations</span>
+                    </div>
+                    <div class="contact-item">
+                        <strong style="font-size: 1.2em;">📱 Phone</strong><br><br>
+                        <span style="font-size: 1.1em;">+201273647177</span><br>
+                        <span style="opacity: 0.8;">Available for discussions</span>
+                    </div>
+                    <div class="contact-item">
+                        <strong style="font-size: 1.2em;">💼 LinkedIn</strong><br><br>
+                        <a href="https://www.linkedin.com/in/mahmoud-shahat-3b4953332/" target="_blank" style="color: white; font-size: 1.1em;">Professional Profile</a><br>
+                        <span style="opacity: 0.8;">Academic and career networking</span>
+                    </div>
+                    <div class="contact-item">
+                        <strong style="font-size: 1.2em;">💻 GitHub</strong><br><br>
+                        <a href="https://github.com/Mahmoudsha7at" target="_blank" style="color: white; font-size: 1.1em;">Code Portfolio</a><br>
+                        <span style="opacity: 0.8;">Programming projects and practice</span>
+                    </div>
+                </div>
+
+                <div style="margin-top: 50px; padding-top: 30px; border-top: 1px solid rgba(255,255,255,0.2);">
+                    <p style="font-size: 1.1em; opacity: 0.7;">🌍 Based in Cairo, Egypt • Open to Remote Learning Opportunities</p>
+                    <p style="font-size: 1.1em; margin-top: 10px; opacity: 0.7;">📚 "The best way to learn programming is by doing" - Learning Every Day</p>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced scroll indicator with gradient
+        window.addEventListener('scroll', () => {
+            const scrollIndicator = document.getElementById('scrollIndicator');
+            const scrollPercent = (window.scrollY / (document.body.scrollHeight - window.innerHeight)) * 100;
+            scrollIndicator.style.width = scrollPercent + '%';
+        });
+
+        // Smooth scroll for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Enhanced animation on scroll with staggered delays
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.animation = `fadeIn 0.8s ease-out forwards`;
+                        entry.target.style.transform = 'translateY(0)';
+                        entry.target.style.opacity = '1';
+                    }, index * 100);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.section').forEach(section => {
+            section.style.opacity = '0';
+            section.style.transform = 'translateY(30px)';
+            observer.observe(section);
+        });
+
+        // Advanced skill bar animation with sound effect simulation
+        const skillBars = document.querySelectorAll('.skill-progress');
+        const skillObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry, index) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => {
+                        entry.target.style.width = entry.target.style.getPropertyValue('--progress');
+                        entry.target.style.transition = 'width 2s ease-out';
+                    }, index * 200);
+                }
+            });
+        });
+
+        skillBars.forEach(bar => {
+            bar.style.width = '0%';
+            skillObserver.observe(bar);
+        });
+
+        // Add parallax effect to header
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const header = document.querySelector('.header');
+            const rate = scrolled * -0.5;
+            header.style.transform = `translateY(${rate}px)`;
+        });
+
+        // Add typing effect to the main title
+        const title = document.querySelector('.name');
+        const originalText = title.textContent;
+        title.textContent = '';
+        let i = 0;
+
+        setTimeout(() => {
+            const typingInterval = setInterval(() => {
+                title.textContent += originalText.charAt(i);
+                i++;
+                if (i >= originalText.length) {
+                    clearInterval(typingInterval);
+                }
+            }, 100);
+        }, 1000);
+
+        // Add hover effects to project cards
+        document.querySelectorAll('.project-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-15px) scale(1.02) rotateX(5deg)';
+                card.style.boxShadow = '0 30px 60px rgba(102, 126, 234, 0.3)';
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1) rotateX(0deg)';
+                card.style.boxShadow = '0 20px 40px rgba(0,0,0,0.1)';
+            });
+        });
+
+        // Add dynamic background particles
+        const createParticle = () => {
+            const particle = document.createElement('div');
+            particle.style.position = 'fixed';
+            particle.style.width = Math.random() * 4 + 2 + 'px';
+            particle.style.height = particle.style.width;
+            particle.style.background = 'rgba(102, 126, 234, 0.3)';
+            particle.style.borderRadius = '50%';
+            particle.style.left = Math.random() * window.innerWidth + 'px';
+            particle.style.top = window.innerHeight + 'px';
+            particle.style.pointerEvents = 'none';
+            particle.style.zIndex = '1';
+            
+            document.body.appendChild(particle);
+            
+            const animation = particle.animate([
+                { transform: 'translateY(0px) rotate(0deg)', opacity: 0 },
+                { transform: `translateY(-${window.innerHeight + 100}px) rotate(360deg)`, opacity: 1 }
+            ], {
+                duration: Math.random() * 3000 + 2000,
+                easing: 'linear'
+            });
+            
+            animation.onfinish = () => particle.remove();
+        };
+
+        // Create particles periodically
+        setInterval(createParticle, 3000);
+    </script>
+</body>
+</html>
